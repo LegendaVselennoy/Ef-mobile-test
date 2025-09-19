@@ -1,0 +1,42 @@
+databaseChangeLog:
+  - changeSet:
+      id: init-action
+      author: Roman
+      changes:
+        - createTable:
+            catalogName: test
+            schemaName: banks_scheme
+            tableName: card_action_requests
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: card_id
+                  type: BIGINT
+              - column:
+                  name: action_type
+                  type: VARCHAR(50)
+              - column:
+                  name: status
+                  type: VARCHAR(50)
+              - column:
+                  name: user_comment
+                  type: VARCHAR(500)
+              - column:
+                  name: admin_comment
+                  type: VARCHAR(500)
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+              - column:
+                  name: updated_at
+                  type: TIMESTAMP
+        - addForeignKeyConstraint:
+            constraintName: fk_card_action_requests_card
+            baseTableName: card_action_requests
+            baseColumnNames: card_id
+            referencedTableName: cards
+            referencedColumnNames: id

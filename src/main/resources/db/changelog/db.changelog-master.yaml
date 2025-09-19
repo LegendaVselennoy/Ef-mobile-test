@@ -1,0 +1,7 @@
+databaseChangeLog:
+  - include:
+      file: db/changelog/v1/init-cards.yaml
+  - include:
+      file: db/changelog/v1/init-users.yaml
+  - include:
+      file: db/changelog/v1/card-action.yaml

@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: bank_rest
+  datasource:
+    url: jdbc:postgresql://localhost:5432/test
+    username: postgres
+    password: ${DB_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+  liquibase:
+    user: postgres
+    password: ${DB_PASSWORD:postgres}
+    url: jdbc:postgresql://localhost:5432/test
+    clear-checksums: true
+    drop-first: true
+  jpa:
+    properties:
+      hibernate:
+        show_sql: true
+        format_sql: true
